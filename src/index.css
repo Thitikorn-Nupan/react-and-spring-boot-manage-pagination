@@ -1,0 +1,6 @@
+/* primeflex */
+@import 'primeflex/primeflex.min.css';
+/* primeng */
+@import "primereact/resources/themes/lara-light-cyan/theme.css";
+@import "primereact/resources/primereact.min.css"; /* Core CSS */
+@import "primeicons/primeicons.css"; /* Icons */
