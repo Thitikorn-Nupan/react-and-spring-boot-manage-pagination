@@ -1,10 +1,14 @@
 import {Menubar} from "primereact/menubar";
-import {useNavigate} from "react-router-dom";
+import {NavigateFunction, useNavigate} from "react-router-dom";
 
-export function NavigationComponent() {
-    const navigate = useNavigate();
-    const start = (<img alt="logo" src="/src/assets/react.svg" height="40" className="mr-2"></img>);
-    const items = [
+export function NavigationComponent(): JSX.Element {
+    const navigate: NavigateFunction = useNavigate();
+    const start: JSX.Element = (<img alt="logo" src="/src/assets/react.svg" height="40" className="mr-2"></img>);
+    const items: ({ label: string , icon: string,items?: undefined } | { label: string, icon: string, items: {
+            label: string
+            icon: string
+            command: () => void
+        }[] })[] = [
         {
             label: 'Home',
             icon: 'pi pi-home',
@@ -25,24 +29,22 @@ export function NavigationComponent() {
                 {
                     label: 'Pagination B',
                     icon: 'pi pi-server',
-                    command : () => navigate('/pagination-b'),
+                    command: () => navigate('/pagination-b'),
 
                 },
                 {
                     label: 'Pagination C',
                     icon: 'pi pi-pencil',
-                    command : () => navigate('/pagination-c'),
+                    command: () => navigate('/pagination-c'),
                 },
                 {
                     label: 'Pagination + Service API',
                     icon: 'pi pi-palette',
-                    command : () => navigate('/pagination-service-api'),
+                    command: () => navigate('/pagination-service-api'),
                 }
             ]
         },
     ];
-    return (
-        // start is logo
-        <Menubar start={start} model={items}/>
-    )
+    return <Menubar start={start} model={items}/> // start is logo
+
 }

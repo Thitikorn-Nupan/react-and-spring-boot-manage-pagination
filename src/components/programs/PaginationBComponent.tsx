@@ -66,7 +66,7 @@ export function PaginationBComponent() {
        setColumnsName(columnsName)
     }
 
-    const onPageChange = (event: PaginatorPageChangeEvent) => {
+    const onPageChange = (event: PaginatorPageChangeEvent) : void => {
         // console.log(event) { "first": 6, "rows": 6, "totalPages": 3 }
         function manageDataAndPagination() {
             setFirst(event.first);

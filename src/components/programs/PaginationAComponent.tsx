@@ -6,7 +6,7 @@ import {Column} from "primereact/column";
 import {Card} from "primereact/card";
 
 // Easy way
-export function PaginationAComponent() {
+export function PaginationAComponent() : JSX.Element {
     const mockStudentService: MockDataService = new MockDataService();
     const [students] = useState<Student[]>(mockStudentService.getStudents());
     const [first, setFirst] = useState(0);

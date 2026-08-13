@@ -48,7 +48,7 @@ export function PaginationComponent<T>({ datas } : {datas : T[]}) {
         setTimeout(() => callback() , time)
     }
 
-    const setColumnsNameByObject = (data: T) => {
+    const setColumnsNameByObject = (data: T) : void => {
         const objectName : string[] = Object.keys(data!);
         const columnsName : {field : string , header : string} []= []
         for (let i: number = 0; i < objectName.length; i++) {
@@ -57,7 +57,7 @@ export function PaginationComponent<T>({ datas } : {datas : T[]}) {
         setColumnsName(columnsName)
     }
 
-    const onPageChange = (event: PaginatorPageChangeEvent) => {
+    const onPageChange = (event: PaginatorPageChangeEvent) : void => {
         // console.log(event) { "first": 6, "rows": 6, "totalPages": 3 }
         function manageDataAndPagination() {
             setFirst(event.first);
