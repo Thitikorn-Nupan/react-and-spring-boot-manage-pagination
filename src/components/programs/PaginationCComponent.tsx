@@ -11,7 +11,7 @@ export class PaginationCComponent extends Component<any,any> {
         this.mockDataSevice = new MockDataService();
     }
 
-    render() {
+    render()  : JSX.Element {
         return (
             <>
                 <PaginationComponent datas={this.mockDataSevice.getEmployees()}

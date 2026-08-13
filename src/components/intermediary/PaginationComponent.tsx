@@ -29,7 +29,7 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
         }
     }
 
-    componentDidMount() {
+    componentDidMount(): void {
         if (this.props && this.state.datas) {
             const page: number = 1
             this.setState({
@@ -43,8 +43,8 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
     }
 
     private getTotalPageNumberAsArray(): number[] {
-        let totalPage: number = Math.ceil(this.state.totalPageNumber! / 6);
-        let arrayTotal: number[] = [];
+        const totalPage: number = Math.ceil(this.state.totalPageNumber! / 6);
+        const arrayTotal: number[] = [];
         for (let i: number = 1; i <= totalPage; i++) {
             arrayTotal.push(i);
         }
@@ -54,11 +54,11 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
     private manageDatasByPage(page: number): void {
         setTimeout(() => {
             const pageSize: number = 6
-            let start: number = (page - 1) * pageSize
+            const start: number = (page - 1) * pageSize
             let end: number = start + pageSize - 1
             if (this.state.datas) {
-                let datasHolds: any[] = this.state.datas;
-                let datasByPageNumber: any[] = []
+                const datasHolds: any[] = this.state.datas;
+                const datasByPageNumber: any[] = []
                 for (let i: number = start; i <= end; i++) {
                     if (page == this.getTotalPageNumberAsArray().length) {
                         end = datasHolds.length - 1
@@ -74,22 +74,22 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
     }
 
     // Components # Header
-    private headerTable() {
+    private headerTable() : JSX.Element {
         return (<h5 className="alert alert-primary">{this.props.dataHaderName} {this.state.datas?.length} Records</h5>)
     }
 
     // # Table
-    private table() {
+    private table(): JSX.Element  {
 
-        const specifyNumberFormat = (value: number) => {
+        const specifyNumberFormat = (value: number) : string => {
             return new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(value)
         }
 
-        const handleStudentId = (value: number) => {
+        const handleStudentId = (value: number) : void => {
             this.setState({dataId: value}) // selectedIndex holds id for condition it's real time
         }
 
-        const getPropsName = () => {
+        const getPropsName = () : string[] => {
             return Object.keys(this.state.datas![0])
         }
 
@@ -123,14 +123,14 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
     }
 
     // # Pagination
-    private paginationTable() {
+    private paginationTable() : JSX.Element {
 
         const setPageNumberSelect = (page: number) => {
             this.setState({pageSelect: page, reloadPage: true})
             this.manageDatasByPage(page)
         }
 
-        const onUpdatePagePagination = (condition: 'P' | 'N') => {
+        const onUpdatePagePagination = (condition: 'P' | 'N') : void => {
             let pageSelect: number | null = this.state.pageSelect
             if (pageSelect) {
                 if (condition == 'P') {
@@ -145,7 +145,7 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
         return (
             <nav aria-label="Page navigation example">
                 <ul className="pagination justify-content-end">
-                    <li className={tableStyle.cursorPointer + " page-item " + (this.state.pageSelect === 1 ? "disabled" : "active")}>
+                    <li className={(this.state.pageSelect === 1 ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) + "  page-item " + (this.state.pageSelect === 1 ? "disabled" : "active")}>
                         <a className="page-link" onClick={() => onUpdatePagePagination('P')}>Previous</a>
                     </li>
                     {
@@ -158,7 +158,7 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
                             </li>
                         ))
                     }
-                    <li className={tableStyle.cursorPointer + " page-item " + (this.state.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
+                    <li className={(this.state.pageSelect == this.getTotalPageNumberAsArray().length ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) +" page-item " + (this.state.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
                         <a className="page-link" onClick={() => onUpdatePagePagination('N')}>Next</a>
                     </li>
                 </ul>
@@ -167,7 +167,7 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
     }
 
     // # Spinner
-    private loaderTable() {
+    private loaderTable() : JSX.Element {
         return (
             <div className="modal d-block bg-dark bg-opacity-50" id="staticBackdrop"
                  data-bs-backdrop="static"
@@ -185,7 +185,7 @@ export class PaginationComponent extends Component<Props<any>, State<any>> {
         )
     }
 
-    render() {
+    render()  : JSX.Element {
         return (
             <div className="container w-75 mt-4">
                 {this.headerTable()}

@@ -7,9 +7,9 @@ import {PaginationCComponent} from "./components/programs/PaginationCComponent.t
 import {PaginationServiceApiComponent} from "./components/programs/PaginationServiceApiComponent.tsx";
 import {MockDataService} from "./services/mock-data-service.ts";
 
-function App() {
+function App(): JSX.Element {
 
-    const mockDataService : MockDataService = new MockDataService();
+    const mockDataService: MockDataService = new MockDataService();
 
     return (
         <BrowserRouter>

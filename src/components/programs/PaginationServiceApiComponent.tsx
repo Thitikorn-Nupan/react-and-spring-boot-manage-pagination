@@ -13,7 +13,6 @@ type State = {
     reloadPage: boolean
 }
 
-
 export class PaginationServiceApiComponent extends Component<Props, State> {
 
     private readonly baseUrl: string | undefined = process.env.BASE_URL;
@@ -35,7 +34,7 @@ export class PaginationServiceApiComponent extends Component<Props, State> {
         };
     }
 
-    async componentDidMount() {
+    async componentDidMount() : Promise<void> {
         // Note , if you don't want to use setTimeout , just use async&await
         await axios.post(this.baseUrl + '/readsPagination', this.state.reqPagination) // Replace with your API URL
             .then(async (response: any) => {
@@ -59,7 +58,7 @@ export class PaginationServiceApiComponent extends Component<Props, State> {
         await this.setPageNumberSelect(pageSelect)
     }
 
-    private manageBooksByPage(reqPagination: ReqPagination)  {
+    private manageBooksByPage(reqPagination: ReqPagination) : void  {
        axios.post(this.baseUrl + '/reads', reqPagination) // Replace with your API URL
             .then((response : any) => {
                 // Handle successful response and update state
@@ -78,7 +77,7 @@ export class PaginationServiceApiComponent extends Component<Props, State> {
         })
     }
 
-    private async setStateByKeyAndValue(key: string, value: any) {
+    private async setStateByKeyAndValue(key: string, value: any) : Promise<void> {
         this.setState({
             ...this.state, // start on this.state
             [key]: value
@@ -93,7 +92,7 @@ export class PaginationServiceApiComponent extends Component<Props, State> {
         return arrayTotal;
     }
 
-    render() {
+    render()  : JSX.Element {
         return (
             <div className="container w-75 m-auto mt-4">
                 <h5 className="alert alert-primary">Books (From API) {this.state.resPagination.totalData} Records</h5>
@@ -123,7 +122,7 @@ export class PaginationServiceApiComponent extends Component<Props, State> {
                 </div>
                 <nav aria-label="Page navigation example">
                     <ul className="pagination justify-content-end mt-4">
-                        <li className={tableStyle.cursorPointer + " page-item " + (this.state.reqPagination.pageSelect === 1 ? "disabled" : "active")}>
+                        <li className={(this.state.reqPagination.pageSelect === 1 ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) + "  page-item " + (this.state.reqPagination.pageSelect === 1 ? "disabled" : "active")}>
                             <a className="page-link" onClick={() => this.onUpdatePagePagination('P')}>Previous</a>
                         </li>
                         {
@@ -136,7 +135,7 @@ export class PaginationServiceApiComponent extends Component<Props, State> {
                                 </li>
                             ))
                         }
-                        <li className={tableStyle.cursorPointer + " page-item " + (this.state.reqPagination.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
+                        <li className={(this.state.reqPagination.pageSelect == this.getTotalPageNumberAsArray().length ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) + " page-item " + (this.state.reqPagination.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
                             <a className="page-link" onClick={() => this.onUpdatePagePagination('N')}>Next</a>
                         </li>
                     </ul>

@@ -28,7 +28,7 @@ export class PaginationBComponent extends Component<Props, State> {
         }
     }
 
-    componentDidMount() {
+    componentDidMount() : void {
         if (this.props && this.state.employees) {
             const page: number = 1
             this.setState({
@@ -42,7 +42,7 @@ export class PaginationBComponent extends Component<Props, State> {
     }
 
     private getTotalPageNumberAsArray(): number[] {
-        let totalPage: number = Math.ceil(this.state.totalPageNumber! / 6);
+        const totalPage: number = Math.ceil(this.state.totalPageNumber! / 6);
         let arrayTotal: number[] = [];
         for (let i: number = 1; i <= totalPage; i++) {
             arrayTotal.push(i);
@@ -73,22 +73,22 @@ export class PaginationBComponent extends Component<Props, State> {
     }
 
     // Components # Header
-    private headerTable() {
+    private headerTable() : JSX.Element {
         return (<h5 className="alert alert-primary">Employees {this.state.employees?.length} Records</h5>)
     }
 
     // # Table
-    private table() {
+    private table()  : JSX.Element {
 
-        const specifyNumberFormat = (value: number) => {
+        const specifyNumberFormat = (value: number) : string => {
             return new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(value)
         }
 
-        const handleStudentId = (value: number) => {
+        const handleStudentId = (value: number) : void => {
             this.setState({employeeId: value}) // selectedIndex holds id for condition it's real time
         }
 
-        const getPropsName = () => {
+        const getPropsName = () : string[] => {
             return Object.keys(this.state.employees![0])
         }
 
@@ -122,14 +122,14 @@ export class PaginationBComponent extends Component<Props, State> {
     }
 
     // # Pagination
-    private paginationTable() {
+    private paginationTable()  : JSX.Element {
 
-        const setPageNumberSelect = (page: number) => {
+        const setPageNumberSelect = (page: number) : void => {
             this.setState({pageSelect: page, reloadPage: true})
             this.manageEmployeesByPage(page)
         }
 
-        const onUpdatePagePagination = (condition: 'P' | 'N') => {
+        const onUpdatePagePagination = (condition: 'P' | 'N'): void => {
             let pageSelect: number | null = this.state.pageSelect
             if (pageSelect) {
                 if (condition == 'P') {
@@ -144,7 +144,7 @@ export class PaginationBComponent extends Component<Props, State> {
         return (
             <nav aria-label="Page navigation example">
                 <ul className="pagination justify-content-end">
-                    <li className={tableStyle.cursorPointer + " page-item " + (this.state.pageSelect === 1 ? "disabled" : "active")}>
+                    <li className={(this.state.pageSelect === 1 ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) + " page-item " + (this.state.pageSelect === 1 ? "disabled" : "active")}>
                         <a className="page-link" onClick={() => onUpdatePagePagination('P')}>Previous</a>
                     </li>
                     {
@@ -157,7 +157,7 @@ export class PaginationBComponent extends Component<Props, State> {
                             </li>
                         ))
                     }
-                    <li className={tableStyle.cursorPointer + " page-item " + (this.state.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
+                    <li className={(this.state.pageSelect == this.getTotalPageNumberAsArray().length ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) +" page-item " + (this.state.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
                         <a className="page-link" onClick={() => onUpdatePagePagination('N')}>Next</a>
                     </li>
                 </ul>
@@ -166,7 +166,7 @@ export class PaginationBComponent extends Component<Props, State> {
     }
 
     // # Spinner
-    private loaderTable() {
+    private loaderTable()  : JSX.Element {
         return (
             <div className="modal d-block bg-dark bg-opacity-50" id="staticBackdrop"
                  data-bs-backdrop="static"
@@ -184,7 +184,7 @@ export class PaginationBComponent extends Component<Props, State> {
         )
     }
 
-    render() {
+    render()  : JSX.Element {
         return (
             <div className="container w-75 mt-4">
                 {this.headerTable()}

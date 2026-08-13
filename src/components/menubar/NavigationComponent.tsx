@@ -1,6 +1,6 @@
 import {Component} from "react";
-import reactLogo from '/src/assets/react.svg'
 import {Link} from "react-router-dom";
+import reactLogo from '/src/assets/react.svg'
 
 type RouteLink = {
     label: string
@@ -22,7 +22,7 @@ export class NavigationComponent extends Component {
     ]
 
 
-    render() {
+    render() : JSX.Element {
         return (
             <nav className="navbar navbar-expand-lg bg-light">
                 <div className="container-fluid">

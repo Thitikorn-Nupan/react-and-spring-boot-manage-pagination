@@ -28,7 +28,7 @@ export class PaginationAComponent extends Component<Props, State> {
         }
     }
 
-    componentDidMount() {
+    componentDidMount() : void {
         if (this.props && this.state.students) {
             const page: number = 1
             this.setState({
@@ -41,11 +41,11 @@ export class PaginationAComponent extends Component<Props, State> {
         }
     }
 
-    private specifyNumberFormat(value: number) {
+    private specifyNumberFormat(value: number) : string {
         return new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(value)
     }
 
-    private handleStudentId(student: Student) {
+    private handleStudentId(student: Student) : void {
         this.setState({studentId: student.sid}) // selectedIndex holds id for condition it's real time
     }
 
@@ -99,7 +99,7 @@ export class PaginationAComponent extends Component<Props, State> {
         }, 500)
     }
 
-    render() {
+    render() : JSX.Element {
         return (
             <div className="container w-75 mt-4">
                 <h5 className="alert alert-dark">Students {this.state.students?.length} Records</h5>
@@ -147,8 +147,8 @@ export class PaginationAComponent extends Component<Props, State> {
                 </table>
                 <nav aria-label="Page navigation example">
                     <ul className="pagination justify-content-end">
-                        <li className={tableStyle.cursorPointer + " page-item " + (this.state.pageSelect === 1 ? "disabled" : "active")}>
-                            <a className="page-link" onClick={() => this.onUpdatePagePagination('P')}>Previous</a>
+                        <li className={(this.state.pageSelect === 1 ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) + " page-item " + (this.state.pageSelect === 1 ? "disabled" : "active")}>
+                            <a className={"page-link "}  onClick={() => this.onUpdatePagePagination('P')}>Previous</a>
                         </li>
                         {
                             (this.state.totalPageNumber && this.state.totalPageNumber > 0) && // if true then do after &&
@@ -160,7 +160,7 @@ export class PaginationAComponent extends Component<Props, State> {
                                 </li>
                             ))
                         }
-                        <li className={tableStyle.cursorPointer + " page-item " + (this.state.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
+                        <li className={(this.state.pageSelect == this.getTotalPageNumberAsArray().length ? tableStyle.cursorNotAllowed : tableStyle.cursorPointer) +" page-item " + (this.state.pageSelect == this.getTotalPageNumberAsArray().length ? "disabled" : "active")}>
                             <a className="page-link" onClick={() => this.onUpdatePagePagination('N')}>Next</a>
                         </li>
                     </ul>
