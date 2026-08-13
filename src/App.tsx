@@ -6,7 +6,7 @@ import {PaginationBComponent} from "./components/programs/PaginationBComponent.t
 import {PaginationCComponent} from "./components/programs/PaginationCComponent.tsx";
 import {PaginationServiceApiComponent} from "./components/programs/PaginationServiceApiComponent.tsx";
 
-function App() {
+function App() : JSX.Element {
     return (
         <BrowserRouter>
             <NavbarComponent/>

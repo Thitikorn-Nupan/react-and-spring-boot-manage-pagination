@@ -37,7 +37,6 @@ export function PaginationServiceApiComponent() {
                     throw error
                 });
         }
-
         async function loadBookByPagination() {
             axios.post(baseURL + '/reads', reqPagination).then((response: any) => {
                 setBooks(response.data)
@@ -57,6 +56,7 @@ export function PaginationServiceApiComponent() {
             customSetTimeout(() => loadBookByPagination().then(() => setReloadPage(false)), 400)
             console.log('load book')
         }
+
     }, [reqPagination]); // if reqPagination changes ,  useEffect rerender
 
 

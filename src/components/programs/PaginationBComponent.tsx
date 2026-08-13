@@ -106,7 +106,7 @@ export function PaginationBComponent() {
 
 
 // when paginationContext changes this component rerender
-function AlertComponent() {
+function AlertComponent() : JSX.Element {
     // console.log('AlertComponent render')
     const currentContext = useContext<Context>(CurrentContext);
     const students : Student[] = currentContext.studentsContext.students
@@ -135,7 +135,7 @@ function AlertComponent() {
     )
 }*/
 // when paginationContext changes this component rerender
-function TableComponent() {
+function TableComponent() : JSX.Element {
     // console.log('TableComponent render')
     const currentContext = useContext<Context>(CurrentContext);
     const studentsByPageNumber : Student[] = currentContext.studentsByPageNumberContext.students
@@ -269,7 +269,7 @@ function TableComponent() {
     )
 }*/
 // when paginationContext changes this component rerender
-function PaginationBarComponent() {
+function PaginationBarComponent() : JSX.Element {
     // console.log('PaginationBarComponent render')
     const currentContext = useContext<Context>(CurrentContext);
     const pageNumber : number = currentContext.paginationContext.pageNumber

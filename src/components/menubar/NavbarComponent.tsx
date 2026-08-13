@@ -5,7 +5,7 @@ type RouteLink = {
     label: string
     to: string
 }
-export function NavbarComponent() {
+export function NavbarComponent() : JSX.Element {
     const routeLinks : { routeLink:RouteLink,routeLinks:RouteLink[] }[] = [
         {routeLink : {label : 'home' , to : ''} , routeLinks : []},
         {routeLink : {label : 'about' , to : ''} , routeLinks : []},
@@ -75,7 +75,6 @@ export function NavbarComponent() {
                                     </li>
                                 )
                         ))}
-
                     </ul>
                 </div>
             </div>

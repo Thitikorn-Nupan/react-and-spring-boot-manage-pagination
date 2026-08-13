@@ -101,12 +101,13 @@ export function PaginationComponent<T>({ datas } : {datas : T[]}) {
         </CurrentCustomContext.Provider>
     )
 }
-/*function useCurrentCustomContext<T>() {
+
+/**function useCurrentCustomContext<T>() {
     const context : CustomContext<unknown>  = useContext(CurrentCustomContext);
     return context as CustomContext<T>;
 }*/
 // when paginationContext changes this component rerender
-function AlertComponent<T>() {
+function AlertComponent<T>() : JSX.Element {
     const currentContext : CustomContext<T> = useContext(CurrentCustomContext) as CustomContext<T>;
     const datas : T[] = currentContext.datasContext.datas
     const pageNumber : number = currentContext.paginationContext.pageNumber
@@ -121,7 +122,7 @@ function AlertComponent<T>() {
         </div>
     )
 }
-function TableComponent<T>() {
+function TableComponent<T>() : JSX.Element {
     const currentContext : CustomContext<T> = useContext(CurrentCustomContext) as CustomContext<T>;
     const datasByPageNumber : T[]  = currentContext.datasByPageNumberContext.datas
     const reloadPage : boolean = currentContext.reloadPageContext
@@ -181,7 +182,7 @@ function TableComponent<T>() {
         </div>
     )
 }
-function PaginationBarComponent<T>() {
+function PaginationBarComponent<T>() : JSX.Element {
     const currentContext : CustomContext<T> = useContext(CurrentCustomContext) as CustomContext<T>;
     const pageNumber : number = currentContext.paginationContext.pageNumber
     const totalPaginationBar: number[] = currentContext.totalPaginationBarContext
